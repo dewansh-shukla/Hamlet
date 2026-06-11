@@ -1,4 +1,4 @@
-// Sources/ADHDKiller/Engine/Buildings.swift
+// Sources/Hamlet/Engine/Buildings.swift
 struct Building: Codable, Equatable, Identifiable {
     let name: String
     let emoji: String

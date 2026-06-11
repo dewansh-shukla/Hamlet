@@ -1,4 +1,4 @@
-// Sources/ADHDKiller/Engine/GameState.swift
+// Sources/Hamlet/Engine/GameState.swift
 import Foundation
 
 struct DayRecord: Codable, Equatable {

@@ -1,8 +1,8 @@
-// Sources/ADHDKiller/ADHDKillerApp.swift
+// Sources/Hamlet/HamletApp.swift
 import SwiftUI
 
 @main
-struct ADHDKillerApp: App {
+struct HamletApp: App {
     @State private var controller: AppController
 
     init() {

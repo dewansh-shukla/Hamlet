@@ -1,4 +1,4 @@
-// Sources/ADHDKiller/UI/HistoryView.swift
+// Sources/Hamlet/UI/HistoryView.swift
 import SwiftUI
 
 struct HistoryView: View {

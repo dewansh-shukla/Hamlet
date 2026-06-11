@@ -1,6 +1,6 @@
-// Tests/ADHDKillerTests/GameEngineTests.swift
+// Tests/HamletTests/GameEngineTests.swift
 import XCTest
-@testable import ADHDKiller
+@testable import Hamlet
 
 final class GameEngineTests: XCTestCase {
     func testGameStateCodableRoundTrip() throws {

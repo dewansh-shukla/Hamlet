@@ -1,4 +1,4 @@
-// Sources/ADHDKiller/Engine/GameEngine.swift
+// Sources/Hamlet/Engine/GameEngine.swift
 import Foundation
 
 enum AppCategory: String, Codable { case productive, distracting, neutral }

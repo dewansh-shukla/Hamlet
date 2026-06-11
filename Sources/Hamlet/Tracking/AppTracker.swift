@@ -1,4 +1,4 @@
-// Sources/ADHDKiller/Tracking/AppTracker.swift
+// Sources/Hamlet/Tracking/AppTracker.swift
 import AppKit
 import CoreGraphics
 

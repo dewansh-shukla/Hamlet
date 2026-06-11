@@ -1,4 +1,4 @@
-// Sources/ADHDKiller/UI/VillageView.swift
+// Sources/Hamlet/UI/VillageView.swift
 import SwiftUI
 
 struct VillageView: View {

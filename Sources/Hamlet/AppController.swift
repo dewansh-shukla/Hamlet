@@ -1,4 +1,4 @@
-// Sources/ADHDKiller/AppController.swift
+// Sources/Hamlet/AppController.swift
 import Foundation
 import Observation
 

@@ -1,4 +1,4 @@
-// Sources/ADHDKiller/UI/VillageRenderer.swift
+// Sources/Hamlet/UI/VillageRenderer.swift
 import Foundation
 
 enum SkyPhase: Equatable { case dawn, day, dusk, night }

@@ -1,6 +1,6 @@
-// Tests/ADHDKillerTests/VillageRendererTests.swift
+// Tests/HamletTests/VillageRendererTests.swift
 import XCTest
-@testable import ADHDKiller
+@testable import Hamlet
 
 final class VillageRendererTests: XCTestCase {
     private func state(totalMinutes: Int, decay: Int = 0) -> GameState {

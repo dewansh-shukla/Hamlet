@@ -1,4 +1,4 @@
-// Sources/ADHDKiller/UI/PopoverView.swift
+// Sources/Hamlet/UI/PopoverView.swift
 import SwiftUI
 
 struct PopoverView: View {

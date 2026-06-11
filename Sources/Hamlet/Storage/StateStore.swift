@@ -11,7 +11,7 @@ struct StateStore {
 
     static var defaultDirectory: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("ADHDKiller")
+            .appendingPathComponent("Hamlet")
     }
 
     init(directory: URL = StateStore.defaultDirectory) {

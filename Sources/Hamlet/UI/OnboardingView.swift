@@ -1,4 +1,4 @@
-// Sources/ADHDKiller/UI/OnboardingView.swift
+// Sources/Hamlet/UI/OnboardingView.swift
 import SwiftUI
 
 struct OnboardingView: View {

@@ -1,6 +1,6 @@
-// Tests/ADHDKillerTests/ClassifierTests.swift
+// Tests/HamletTests/ClassifierTests.swift
 import XCTest
-@testable import ADHDKiller
+@testable import Hamlet
 
 final class ClassifierTests: XCTestCase {
     func testDefaultsLoadFromBundle() throws {

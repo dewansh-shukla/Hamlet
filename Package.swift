@@ -2,18 +2,18 @@
 import PackageDescription
 
 let package = Package(
-    name: "ADHDKiller",
+    name: "Hamlet",
     platforms: [.macOS(.v14)],
     targets: [
         .executableTarget(
-            name: "ADHDKiller",
-            path: "Sources/ADHDKiller",
+            name: "Hamlet",
+            path: "Sources/Hamlet",
             resources: [.process("Resources")]
         ),
         .testTarget(
-            name: "ADHDKillerTests",
-            dependencies: ["ADHDKiller"],
-            path: "Tests/ADHDKillerTests"
+            name: "HamletTests",
+            dependencies: ["Hamlet"],
+            path: "Tests/HamletTests"
         ),
     ]
 )

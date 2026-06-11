@@ -1,4 +1,4 @@
-// Sources/ADHDKiller/Tracking/Classifier.swift
+// Sources/Hamlet/Tracking/Classifier.swift
 import Foundation
 
 struct Classifier {

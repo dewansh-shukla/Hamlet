@@ -1,5 +1,5 @@
 import XCTest
-@testable import ADHDKiller
+@testable import Hamlet
 
 final class StateStoreTests: XCTestCase {
     private var tmp: URL!
