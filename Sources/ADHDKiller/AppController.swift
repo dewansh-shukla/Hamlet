@@ -1,0 +1,76 @@
+// Sources/ADHDKiller/AppController.swift
+import Foundation
+import Observation
+
+@Observable
+final class AppController {
+    var state: GameState
+    var currentAppName: String = "—"
+    var currentBundleID: String?
+    var currentCategory: AppCategory = .neutral
+    var isEarning: Bool = false
+    var celebration: Building?          // set briefly when a building unlocks
+
+    private(set) var classifier: Classifier
+    private let store: StateStore
+    private var timer: Timer?
+    private var ticksSinceSave = 0
+
+    init(store: StateStore = StateStore()) {
+        self.store = store
+        let persisted = store.load()
+        self.state = persisted?.state ?? .initial(dayKey: GameEngine.dayKey(for: Date()))
+        self.classifier = (try? Classifier.withBundledDefaults(overrides: persisted?.overrides ?? [:]))
+            ?? Classifier(defaults: [:])
+    }
+
+    func start() {
+        timer = Timer.scheduledTimer(withTimeInterval: GameEngine.tickSeconds, repeats: true) { [weak self] _ in
+            self?.tick(now: Date())
+        }
+        timer?.tolerance = 1
+    }
+
+    func tick(now: Date) {
+        let snap = AppTracker.snapshot()
+        currentAppName = snap.appName ?? "—"
+        currentBundleID = snap.bundleID
+        currentCategory = snap.bundleID.map { classifier.category(for: $0) } ?? .neutral
+
+        let tick = Tick(date: now, category: currentCategory, secondsSinceInput: snap.secondsSinceInput)
+        let (next, events) = GameEngine.process(state, tick: tick)
+        state = next
+        isEarning = currentCategory == .productive
+            && snap.secondsSinceInput <= GameEngine.inputRecencyWindow
+
+        for event in events {
+            if case .buildingUnlocked(let b) = event {
+                celebration = b
+                DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in
+                    if self?.celebration == b { self?.celebration = nil }
+                }
+            }
+        }
+
+        ticksSinceSave += 1
+        if ticksSinceSave >= 12 || !events.isEmpty {   // every 60s or on any event
+            save()
+            ticksSinceSave = 0
+        }
+    }
+
+    func classifyCurrentApp(as category: AppCategory) {
+        guard let id = currentBundleID else { return }
+        classifier.setOverride(id, category: category)
+        save()
+    }
+
+    func setVillageName(_ name: String) {
+        state.villageName = name
+        save()
+    }
+
+    func save() {
+        try? store.save(PersistedData(state: state, overrides: classifier.overrides))
+    }
+}
