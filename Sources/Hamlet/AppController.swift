@@ -1,4 +1,5 @@
 // Sources/Hamlet/AppController.swift
+import AppKit
 import Foundation
 import Observation
 
@@ -30,6 +31,11 @@ final class AppController {
             Task { @MainActor in self?.tick(now: Date()) }
         }
         timer?.tolerance = 1
+        NotificationCenter.default.addObserver(
+            forName: NSApplication.willTerminateNotification, object: nil, queue: .main
+        ) { [weak self] _ in
+            MainActor.assumeIsolated { self?.save() }
+        }
     }
 
     func tick(now: Date) {

@@ -98,7 +98,10 @@ struct PopoverView: View {
             .menuStyle(.borderlessButton).fixedSize()
             Spacer()
             Button("📊") { showHistory = true }.buttonStyle(.plain)
-            Button("Quit") { NSApplication.shared.terminate(nil) }
+            Button("Quit") {
+                controller.save()
+                NSApplication.shared.terminate(nil)
+            }
                 .buttonStyle(.plain).foregroundStyle(.secondary)
         }
         .font(.caption)
