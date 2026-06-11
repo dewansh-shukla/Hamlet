@@ -3,16 +3,14 @@ import SwiftUI
 
 struct PopoverView: View {
     @Bindable var controller: AppController
-    @State private var showHistory = false
     @State private var entered = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.openWindow) private var openWindow
 
     var body: some View {
         Group {
             if controller.state.villageName == nil {
                 OnboardingView(controller: controller)
-            } else if showHistory {
-                HistoryView(state: controller.state, back: { showHistory = false })
             } else {
                 mainView
             }
@@ -89,21 +87,33 @@ struct PopoverView: View {
     }
 
     private var footer: some View {
-        HStack {
-            Menu("🏷️ \(controller.currentAppName)") {
-                Text("Classify current app").font(.caption)
+        HStack(spacing: 12) {
+            Button {
+                openWindow(id: "village")
+                NSApp.activate(ignoringOtherApps: true)
+            } label: { Label("Village", systemImage: "gamecontroller") }
+            .buttonStyle(.plain)
+
+            Button {
+                openWindow(id: "settings")
+                NSApp.activate(ignoringOtherApps: true)
+            } label: { Label("Settings", systemImage: "gearshape") }
+            .buttonStyle(.plain)
+
+            Menu("🏷️") {
+                Text("Classify \(controller.currentAppName)").font(.caption)
                 Button("✅ Productive") { controller.classifyCurrentApp(as: .productive) }
                 Button("❌ Distracting") { controller.classifyCurrentApp(as: .distracting) }
                 Button("➖ Neutral") { controller.classifyCurrentApp(as: .neutral) }
             }
             .menuStyle(.borderlessButton).fixedSize()
+
             Spacer()
-            Button("📊") { showHistory = true }.buttonStyle(.plain)
             Button("Quit") {
                 controller.save()
                 NSApplication.shared.terminate(nil)
             }
-                .buttonStyle(.plain).foregroundStyle(.secondary)
+            .buttonStyle(.plain).foregroundStyle(.secondary)
         }
         .font(.caption)
     }
