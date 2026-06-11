@@ -25,6 +25,8 @@ enum GameEngine {
     static let restoreMinutes = 120
     static let maxDecayStage = 3
     static let dayBoundaryHour = 4                      // 4 AM rollover
+    static let distractingDominatedMinutes = 60
+    static let distractingDominanceRatio = 2
 
     static func dayKey(for date: Date, calendar: Calendar = .current) -> String {
         let shifted = date.addingTimeInterval(-Double(dayBoundaryHour) * 3600)
@@ -65,6 +67,7 @@ enum GameEngine {
         guard newKey != s.currentDayKey else { return }
 
         let yesterdayFocus = s.todayFocusMinutes
+        let yesterdayDistracting = Int(s.distractingSecondsToday / 60)
         s.history.append(DayRecord(dayKey: s.currentDayKey, focusMinutes: yesterdayFocus))
 
         let missedDays = max(0, gameDaysBetween(s.currentDayKey, newKey, calendar: calendar) - 1)
@@ -78,7 +81,9 @@ enum GameEngine {
         let oldDecay = s.decayStage
         if yesterdayFocus >= restoreMinutes {
             s.decayStage = 0
-        } else if yesterdayFocus < decayTriggerMinutes {
+        } else if yesterdayFocus < decayTriggerMinutes
+            || (yesterdayDistracting >= distractingDominatedMinutes
+                && yesterdayDistracting > distractingDominanceRatio * yesterdayFocus) {
             s.decayStage += 1
         }
         s.decayStage = min(maxDecayStage, s.decayStage + missedDays)

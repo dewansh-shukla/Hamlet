@@ -81,10 +81,11 @@ final class GameEngineTests: XCTestCase {
     // MARK: rollover / streak / decay
 
     /// Build a state that "lived" yesterday with given focus minutes.
-    private func stateAfterDay(focusMinutes: Int, dayKey: String = "2026-06-12", streak: Int = 0, decay: Int = 0) -> GameState {
+    private func stateAfterDay(focusMinutes: Int, distractingMinutes: Int = 0, dayKey: String = "2026-06-12", streak: Int = 0, decay: Int = 0) -> GameState {
         var s = GameState.initial(dayKey: dayKey)
         s.earnedSecondsToday = Double(focusMinutes * 60)
         s.totalEarnedSeconds = Double(focusMinutes * 60)
+        s.distractingSecondsToday = Double(distractingMinutes * 60)
         s.streak = streak
         s.decayStage = decay
         return s
@@ -128,6 +129,18 @@ final class GameEngineTests: XCTestCase {
         let (next, events) = GameEngine.process(s, tick: Tick(date: date("2026-06-13 09:00:00"), category: .neutral, secondsSinceInput: 0))
         XCTAssertEqual(next.decayStage, 0)
         XCTAssertTrue(events.contains(.decayChanged(0)))
+    }
+
+    func testDistractingDominatedDayAdvancesDecay() {
+        let s = stateAfterDay(focusMinutes: 45, distractingMinutes: 120)
+        let (next, _) = GameEngine.process(s, tick: Tick(date: date("2026-06-13 09:00:00"), category: .neutral, secondsSinceInput: 0))
+        XCTAssertEqual(next.decayStage, 1)
+    }
+
+    func testBalancedDayDoesNotAdvanceDecay() {
+        let s = stateAfterDay(focusMinutes: 45, distractingMinutes: 30)
+        let (next, _) = GameEngine.process(s, tick: Tick(date: date("2026-06-13 09:00:00"), category: .neutral, secondsSinceInput: 0))
+        XCTAssertEqual(next.decayStage, 0)
     }
 
     func testMultiDayGapAddsDecayAndKillsStreak() {

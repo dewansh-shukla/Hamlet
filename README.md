@@ -52,6 +52,7 @@ Consistency matters more than volume. At each day rollover (4 AM) the engine loo
 | ≥ 2 h (120 min) | Decay fully restored to stage 0 |
 | 30 – 119 min | Stage unchanged |
 | < 30 min | Stage +1 |
+| Distracting-dominated (≥ 1 h distracting and > 2× your focus time) | Stage +1 |
 | Day skipped entirely | Stage +1 per missed day |
 
 Decay has four stages (0–3). As it rises, flowers wilt (🌷 → 🥀) and fields brown (🌿 → 🍂). **Buildings are never destroyed.** One solid 2-hour day resets everything back to stage 0.
