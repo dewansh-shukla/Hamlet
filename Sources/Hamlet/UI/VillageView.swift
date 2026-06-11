@@ -66,6 +66,9 @@ struct VillageView: View {
         case "🧑‍🌾":
             // Villager wanders a little
             text.offset(x: sin(time / 4) * 5)
+        case "💨":
+            text.offset(y: sin(time / 3) * -3)
+                .opacity(0.55 + 0.35 * sin(time / 3))
         default:
             text
         }

@@ -49,6 +49,10 @@ enum VillageRenderer {
         if state.decayStage == 0 && unlocked.count >= 2 {
             g[2][2] = "🧑‍🌾"
         }
+        // Chimney smoke rises above a healthy, populated village
+        if state.decayStage == 0 && !unlocked.isEmpty {
+            g[0][1] = "💨"
+        }
         return g
     }
 }

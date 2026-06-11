@@ -48,4 +48,16 @@ final class VillageRendererTests: XCTestCase {
         XCTAssertEqual(VillageRenderer.skyPhase(hour: 18), .dusk)
         XCTAssertEqual(VillageRenderer.skyPhase(hour: 23), .night)
     }
+
+    func testSmokeRisesWhenHealthyWithBuildings() {
+        let healthy = VillageRenderer.grid(for: state(totalMinutes: 60), hour: 12).flatMap { $0 }
+        XCTAssertTrue(healthy.contains("💨"))
+    }
+
+    func testNoSmokeWhenDecayedOrEmpty() {
+        let decayed = VillageRenderer.grid(for: state(totalMinutes: 60, decay: 1), hour: 12).flatMap { $0 }
+        let empty = VillageRenderer.grid(for: state(totalMinutes: 0), hour: 12).flatMap { $0 }
+        XCTAssertFalse(decayed.contains("💨"))
+        XCTAssertFalse(empty.contains("💨"))
+    }
 }
