@@ -4,6 +4,8 @@
 
 Hamlet is a macOS menu bar app that turns consistent, focused work into a growing emoji village. Every minute you spend in a productive app earns focus time; enough focus time unlocks buildings — a hut, a house, a well, a windmill, and eventually a castle. Skip a day and your hamlet shows it: smoke stops rising, gardens wilt. Come back and it restores.
 
+In v2, your village comes to life in a **SpriteKit window**: wandering villagers, real-time day/night lighting that follows your clock, weather effects (chimney smoke, falling leaves), and fireworks when you unlock a new building. A separate **Settings window** gives you per-app usage history, a classification manager, and 30/90-day trend charts.
+
 Built because timers and todo apps require you to *remember to use them*. Hamlet watches passively — you just open your code editor or notes app and work. At a glance from the menu bar you can see whether you've been consistent this week, without any setup, accounts, or willpower tax.
 
 <!-- Add a real screenshot: docs/screenshot.png -->
@@ -63,12 +65,49 @@ A 🔥 streak increments each day you hit **60 focus minutes** (1 h) with no mis
 
 ---
 
+## The village window
+
+Click **Village** in the popover footer to open the SpriteKit window. It renders a live view of your hamlet:
+
+- **Drag to pan** the scene; **scroll to zoom** in and out (clamped to 0.5–2×).
+- **Villagers** (🧑‍🌾 👩‍🌾 …) wander between buildings — one villager per two buildings unlocked.
+- **Chimney smoke** rises from every building when your village is healthy (decay stage 0).
+- **Falling leaves** (🍂) blow across the scene during decay (stage 2+), and colours desaturate as the hamlet deteriorates.
+- **Fireworks** burst above a building the moment you unlock it.
+- **Day/night lighting** follows your system clock: soft orange at dawn, clear during the day, purple at dusk, deep blue-black at night (with warm window glows on buildings).
+
+---
+
+## Usage history & settings
+
+Click **Settings** in the popover footer to open the Settings window. It has four panes:
+
+### Usage History
+Per-app daily tracking for **all categories** — productive, distracting, and neutral apps are all recorded. Use the day picker to browse any of the last 90 days. A footer shows focus / distracting / neutral totals for the selected day.
+
+Data retention: **daily per-app breakdowns are kept for 90 days**; lifetime totals per app are kept forever and are never pruned.
+
+### Apps
+Every app Hamlet has ever seen, sorted by lifetime usage. Use the search box to filter. Change any app's category with the inline picker — the reclassification applies **retroactively**: History totals and Charts recompute immediately using the new category.
+
+### Charts
+A stacked bar chart of **focus vs. distracting minutes** over the last 30 or 90 days (toggle at the top right). Useful for spotting weekly patterns or long-term drift.
+
+### General
+- **Launch at login** via `SMAppService` (requires running as an `.app` bundle — a warning appears if you toggle this on a bare binary).
+- **Game rules** reference (day boundary, input recency window, retention period).
+- **Reset village** — deletes all buildings, streaks, usage history, and app overrides with a confirmation dialog. This cannot be undone.
+
+**Privacy note:** usage history lives in the same local `state.json` as your village. Nothing leaves the machine.
+
+---
+
 ## Privacy
 
 - **100% local.** State is a single JSON file at `~/Library/Application Support/Hamlet/state.json`.
 - **No network requests, no telemetry, no accounts.**
 - **No special macOS permissions required.** Hamlet uses `NSWorkspace.shared.frontmostApplication` (permission-free) and `CGEventSource.secondsSinceLastEventType` (permission-free) — no accessibility, no screen recording, no input monitoring.
-- **Never reads keystrokes or screen content.** The only data captured is: the bundle ID of the frontmost app, and the number of seconds since the last user input event.
+- **Never reads keystrokes or screen content.** The only data captured is: the bundle ID of the frontmost app, the number of seconds since the last user input event, and per-app usage durations (stored locally, 90-day daily retention).
 
 ---
 
