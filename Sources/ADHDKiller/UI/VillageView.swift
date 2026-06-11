@@ -29,7 +29,7 @@ struct VillageView: View {
             }
         }
         .saturation(state.decayStage >= 3 ? 0.4 : 1.0)
-        .animation(.easeInOut(duration: 1.5), value: state.decayStage)
+        .animation(reduceMotion ? nil : .easeInOut(duration: 1.5), value: state.decayStage)
     }
 
     private func villageContent(time: TimeInterval, hour: Int) -> some View {
