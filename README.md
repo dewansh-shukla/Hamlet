@@ -20,7 +20,7 @@ Built because timers and todo apps require you to *remember to use them*. Hamlet
 | Active in a productive app, input in last 3 min | Full (1 min earned / min) |
 | Active in a productive app, no recent input | Half rate (passive reading/watching) |
 | Active in a distracting app | No earning; distracting time tracked |
-| Neutral app or idle | No change |
+| Neutral app | No change |
 
 Input recency is checked via `CGEventSource` (seconds since last user input). No keystrokes or content are ever read.
 
@@ -107,7 +107,7 @@ Sources/Hamlet/Resources/default-classifications.json
 
 Current defaults include common developer tools (VS Code, Xcode, Zed, Warp, iTerm2, Obsidian, Figma …) as productive, and entertainment apps (TV, Spotify, Discord, Steam, Netflix …) as distracting. Everything else is neutral — it neither earns nor costs.
 
-**One-click overrides:** Click any app row in the Hamlet popover to toggle its category. Overrides are stored in `state.json` alongside your village data and take immediate effect.
+**One-click overrides:** Open the Hamlet popover and use the 🏷️ menu in the footer to classify whatever app you're currently using. Overrides are stored in `state.json` alongside your village data and take immediate effect.
 
 **PRs to expand the defaults are especially welcome.** If a tool you use daily is missing, add its bundle ID to `default-classifications.json` and open a pull request.
 
