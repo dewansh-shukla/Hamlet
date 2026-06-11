@@ -27,5 +27,10 @@ struct HamletApp: App {
             }
         }
         .menuBarExtraStyle(.window)
+
+        Window("Village", id: "village") {
+            VillageWindowView(controller: controller)
+        }
+        .defaultSize(width: 800, height: 560)
     }
 }
