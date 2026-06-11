@@ -32,5 +32,10 @@ struct HamletApp: App {
             VillageWindowView(controller: controller)
         }
         .defaultSize(width: 800, height: 560)
+
+        Window("Hamlet Settings", id: "settings") {
+            SettingsWindowView(controller: controller)
+        }
+        .defaultSize(width: 720, height: 480)
     }
 }
