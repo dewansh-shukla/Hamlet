@@ -100,6 +100,16 @@ final class VillageScene: SKScene {
         defer { displayedPlan = plan }
         guard world.parent != nil else { displayedPlan = plan; return }
 
+        // Remove buildings no longer in the plan (village reset) so the scene
+        // doesn't show ghosts and re-unlocks celebrate again.
+        let live = Set(plan.placements.map(\.building.name))
+        for (name, node) in buildingNodes where !live.contains(name) {
+            node.removeFromParent()
+            buildingNodes[name] = nil
+            smokeEmitters[name]?.removeFromParent()
+            smokeEmitters[name] = nil
+            glowNodes[name] = nil
+        }
         for placement in plan.placements where buildingNodes[placement.building.name] == nil {
             addBuilding(placement, celebrate: celebrate)
         }
@@ -199,7 +209,15 @@ final class VillageScene: SKScene {
     }
 
     private func wander(_ node: SKNode) {
-        let target = CGPoint(x: CGFloat.random(in: 140...860), y: CGFloat.random(in: 170...420))
+        // Villagers head toward a random building (spec §3); fall back to the
+        // open land band when the village is empty.
+        let target: CGPoint
+        if let home = displayedPlan?.placements.randomElement()?.position {
+            target = CGPoint(x: (home.x + CGFloat.random(in: -70...70)).clamped(to: 140...860),
+                             y: (home.y + CGFloat.random(in: -50...50)).clamped(to: 170...420))
+        } else {
+            target = CGPoint(x: CGFloat.random(in: 140...860), y: CGFloat.random(in: 170...420))
+        }
         let distance = hypot(target.x - node.position.x, target.y - node.position.y)
         node.xScale = target.x < node.position.x ? -1 : 1
         let walk = SKAction.move(to: target, duration: TimeInterval(distance / 35))

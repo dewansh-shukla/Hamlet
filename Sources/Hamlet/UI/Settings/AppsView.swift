@@ -11,7 +11,7 @@ struct AppsView: View {
                     name: controller.state.usage.appNames[$0.key] ?? $0.key,
                     lifetime: $0.value) }
             .filter { search.isEmpty || $0.name.localizedCaseInsensitiveContains(search) }
-            .sorted { $0.lifetime > $1.lifetime }
+            .sorted { $0.lifetime != $1.lifetime ? $0.lifetime > $1.lifetime : $0.name < $1.name }
     }
 
     var body: some View {
