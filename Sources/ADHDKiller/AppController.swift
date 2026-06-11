@@ -3,6 +3,7 @@ import Foundation
 import Observation
 
 @Observable
+@MainActor
 final class AppController {
     var state: GameState
     var currentAppName: String = "—"
@@ -26,7 +27,7 @@ final class AppController {
 
     func start() {
         timer = Timer.scheduledTimer(withTimeInterval: GameEngine.tickSeconds, repeats: true) { [weak self] _ in
-            self?.tick(now: Date())
+            Task { @MainActor in self?.tick(now: Date()) }
         }
         timer?.tolerance = 1
     }
@@ -46,7 +47,8 @@ final class AppController {
         for event in events {
             if case .buildingUnlocked(let b) = event {
                 celebration = b
-                DispatchQueue.main.asyncAfter(deadline: .now() + 4) { [weak self] in
+                Task { @MainActor [weak self] in
+                    try? await Task.sleep(for: .seconds(4))
                     if self?.celebration == b { self?.celebration = nil }
                 }
             }
