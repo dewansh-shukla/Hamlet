@@ -52,5 +52,6 @@ struct GeneralView: View {
         }
         .formStyle(.grouped)
         .navigationTitle("General")
+        .onAppear { launchAtLogin = SMAppService.mainApp.status == .enabled }
     }
 }

@@ -3,6 +3,8 @@ import SwiftUI
 
 struct UsageHistoryView: View {
     let controller: AppController
+    // "" is a pre-onAppear sentinel; `day` falls back to today so content
+    // renders correctly even before the Picker selection is set.
     @State private var selectedDay: String = ""
 
     private var day: String { selectedDay.isEmpty ? controller.state.currentDayKey : selectedDay }
