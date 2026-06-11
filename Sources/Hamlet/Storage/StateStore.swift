@@ -7,7 +7,7 @@ struct PersistedData: Codable, Equatable {
 
 struct StateStore {
     let directory: URL
-    private var fileURL: URL { directory.appendingPathComponent("state.json") }
+    var fileURL: URL { directory.appendingPathComponent("state.json") }
 
     static var defaultDirectory: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -33,5 +33,12 @@ struct StateStore {
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         try encoder.encode(persisted).write(to: fileURL, options: .atomic)
+    }
+
+    func delete() throws {
+        let fm = FileManager.default
+        if fm.fileExists(atPath: fileURL.path) { try fm.removeItem(at: fileURL) }
+        let bak = directory.appendingPathComponent("state.json.bak")
+        if fm.fileExists(atPath: bak.path) { try fm.removeItem(at: bak) }
     }
 }
