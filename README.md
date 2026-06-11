@@ -133,7 +133,7 @@ For development (faster iteration, no release optimisations):
 swift run Hamlet
 ```
 
-To launch at login, drag `.build/release/Hamlet` into **System Settings → General → Login Items**.
+To launch at login, drag `.build/release/Hamlet` into **System Settings → General → Login Items** (the in-app toggle under **Settings → General** only works when Hamlet runs as an `.app` bundle).
 
 ---
 

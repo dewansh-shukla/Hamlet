@@ -3,8 +3,8 @@ import SwiftUI
 
 struct UsageHistoryView: View {
     let controller: AppController
-    // "" is a pre-onAppear sentinel; `day` falls back to today so content
-    // renders correctly even before the Picker selection is set.
+    // "" means "follow today" — survives the 4 AM rollover. A concrete key
+    // means the user explicitly picked a past day.
     @State private var selectedDay: String = ""
 
     private var day: String { selectedDay.isEmpty ? controller.state.currentDayKey : selectedDay }
@@ -14,7 +14,12 @@ struct UsageHistoryView: View {
             HStack {
                 Text("Usage History").font(.title2.bold())
                 Spacer()
-                Picker("Day", selection: $selectedDay) {
+                // Picking "Today" keeps following the current day across the
+                // 4 AM rollover (stored as the "" follow-today sentinel).
+                Picker("Day", selection: Binding(
+                    get: { day },
+                    set: { selectedDay = $0 == controller.state.currentDayKey ? "" : $0 }
+                )) {
                     ForEach(controller.usageDays, id: \.self) { key in
                         Text(key == controller.state.currentDayKey ? "Today (\(key))" : key).tag(key)
                     }
@@ -44,7 +49,6 @@ struct UsageHistoryView: View {
                 footer
             }
         }
-        .onAppear { selectedDay = controller.state.currentDayKey }
     }
 
     private var footer: some View {
