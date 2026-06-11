@@ -252,12 +252,9 @@ final class VillageScene: SKScene {
         case .dusk:  (color, alpha) = (NSColor.purple, 0.20)
         case .night: (color, alpha) = (NSColor(calibratedRed: 0.05, green: 0.08, blue: 0.3, alpha: 1), 0.35)
         }
-        overlay.color = color
-        overlay.alpha = 1
         overlay.colorBlendFactor = 1
-        overlay.run(.colorize(with: color, colorBlendFactor: 1, duration: 1))
+        overlay.run(.colorize(with: color.withAlphaComponent(alpha), colorBlendFactor: 1, duration: 1))
         overlay.alpha = alpha == 0 ? 0 : 1
-        overlay.color = color.withAlphaComponent(alpha)
 
         // Warm window glows at night.
         let night = VillageRenderer.skyPhase(hour: hour) == .night
@@ -288,6 +285,8 @@ final class VillageScene: SKScene {
         cam.position.x -= (p.x - last.x)
         cam.position.y -= (p.y - last.y)
         clampCamera()
+        // Re-anchor so a clamped pan doesn't re-apply truncated movement next event.
+        lastDragPoint = event.location(in: self)
     }
 
     override func mouseUp(with event: NSEvent) { lastDragPoint = nil }
