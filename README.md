@@ -117,7 +117,7 @@ Current defaults include common developer tools (VS Code, Xcode, Zed, Warp, iTer
 ## Contributing
 
 ```bash
-swift test          # run the 27-test suite (pure game engine, no macOS APIs)
+swift test          # run the unit test suite (pure game engine, no macOS APIs)
 swift build         # verify it compiles
 ```
 
