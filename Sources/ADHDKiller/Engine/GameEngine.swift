@@ -28,8 +28,11 @@ enum GameEngine {
 
     static func dayKey(for date: Date, calendar: Calendar = .current) -> String {
         let shifted = date.addingTimeInterval(-Double(dayBoundaryHour) * 3600)
-        let c = calendar.dateComponents([.year, .month, .day], from: shifted)
-        return String(format: "%04d-%02d-%02d", c.year!, c.month!, c.day!)
+        // Day keys must be stable yyyy-MM-dd regardless of the user's calendar setting.
+        var gregorian = Calendar(identifier: .gregorian)
+        gregorian.timeZone = calendar.timeZone
+        let c = gregorian.dateComponents([.year, .month, .day], from: shifted)
+        return String(format: "%04d-%02d-%02d", c.year ?? 1970, c.month ?? 1, c.day ?? 1)
     }
 
     static func process(_ state: GameState, tick: Tick, calendar: Calendar = .current) -> (GameState, [GameEvent]) {
