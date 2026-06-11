@@ -20,7 +20,12 @@ struct StateStore {
 
     func load() -> PersistedData? {
         guard let data = try? Data(contentsOf: fileURL) else { return nil }
-        return try? JSONDecoder().decode(PersistedData.self, from: data)
+        guard let decoded = try? JSONDecoder().decode(PersistedData.self, from: data) else {
+            // Don't silently destroy a village: keep the unreadable file for recovery.
+            try? FileManager.default.copyItem(at: fileURL, to: directory.appendingPathComponent("state.json.bak"))
+            return nil
+        }
+        return decoded
     }
 
     func save(_ persisted: PersistedData) throws {

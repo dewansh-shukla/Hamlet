@@ -48,7 +48,6 @@ final class AppController {
         let (next, events) = GameEngine.process(state, tick: tick)
         state = next
         isEarning = currentCategory == .productive
-            && snap.secondsSinceInput <= GameEngine.inputRecencyWindow
 
         for event in events {
             if case .buildingUnlocked(let b) = event {
