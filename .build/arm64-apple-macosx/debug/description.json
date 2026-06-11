@@ -1,0 +1,670 @@
+{
+  "builtTestProducts" : [
+    {
+      "binaryPath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.xctest/Contents/MacOS/ADHDKillerPackageTests",
+      "packagePath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer",
+      "productName" : "ADHDKillerPackageTests"
+    }
+  ],
+  "copyCommands" : {
+    "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller_ADHDKiller.bundle/default-classifications.json" : {
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/Sources/ADHDKiller/Resources/default-classifications.json"
+        }
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller_ADHDKiller.bundle/default-classifications.json"
+        }
+      ]
+    }
+  },
+  "explicitTargetDependencyImportCheckingMode" : {
+    "none" : {
+
+    }
+  },
+  "generatedSourceTargetSet" : [
+
+  ],
+  "pluginDescriptions" : [
+
+  ],
+  "swiftCommands" : {
+    "C.ADHDKiller-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.build/sources",
+      "importPath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/Sources/ADHDKiller/ADHDKillerApp.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.build/DerivedSources/resource_bundle_accessor.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "virtual",
+          "name" : "<ADHDKiller-arm64-apple-macosx-debug.module-resources>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.build/sources"
+        }
+      ],
+      "isLibrary" : false,
+      "moduleName" : "ADHDKiller",
+      "moduleOutputPath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/Modules/ADHDKiller.swiftmodule",
+      "objects" : [
+        "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.build/ADHDKillerApp.swift.o",
+        "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.build/resource_bundle_accessor.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE",
+        "-module-cache-path",
+        "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-Xfrontend",
+        "-entry-point-function-name",
+        "-Xfrontend",
+        "ADHDKiller_main",
+        "-swift-version",
+        "5",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "adhd_killer"
+      ],
+      "outputFileMapPath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.build/ADHDKillerApp.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.build/resource_bundle_accessor.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/Modules/ADHDKiller.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/Sources/ADHDKiller/ADHDKillerApp.swift",
+        "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.build/DerivedSources/resource_bundle_accessor.swift"
+      ],
+      "tempsPath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.ADHDKillerPackageTests-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.build/sources",
+      "importPath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.derived/runner.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/Modules/ADHDKillerTests.swiftmodule"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "ADHDKillerPackageTests",
+      "moduleOutputPath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/Modules/ADHDKillerPackageTests.swiftmodule",
+      "objects" : [
+        "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.build/runner.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-emit-objc-header",
+        "-emit-objc-header-path",
+        "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.build/include/ADHDKillerPackageTests-Swift.h",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "adhd_killer"
+      ],
+      "outputFileMapPath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/Modules/ADHDKillerPackageTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.derived/runner.swift"
+      ],
+      "tempsPath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.build",
+      "wholeModuleOptimization" : false
+    },
+    "C.ADHDKillerTests-arm64-apple-macosx-debug.module" : {
+      "executable" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "fileList" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerTests.build/sources",
+      "importPath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/Modules",
+      "inputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/Tests/ADHDKillerTests/GameEngineTests.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerTests.build/sources"
+        }
+      ],
+      "isLibrary" : true,
+      "moduleName" : "ADHDKillerTests",
+      "moduleOutputPath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/Modules/ADHDKillerTests.swiftmodule",
+      "objects" : [
+        "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerTests.build/GameEngineTests.swift.o"
+      ],
+      "otherArguments" : [
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-incremental",
+        "-enable-batch-mode",
+        "-serialize-diagnostics",
+        "-index-store-path",
+        "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/index/store",
+        "-Onone",
+        "-enable-testing",
+        "-Xfrontend",
+        "-enable-cross-import-overlays",
+        "-j8",
+        "-DSWIFT_PACKAGE",
+        "-DDEBUG",
+        "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+        "-module-cache-path",
+        "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ModuleCache",
+        "-parseable-output",
+        "-parse-as-library",
+        "-swift-version",
+        "5",
+        "-plugin-path",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-F",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-I",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-L",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+        "-g",
+        "-Xcc",
+        "-isysroot",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+        "-Xcc",
+        "-F",
+        "-Xcc",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+        "-Xcc",
+        "-fPIC",
+        "-Xcc",
+        "-g",
+        "-package-name",
+        "adhd_killer"
+      ],
+      "outputFileMapPath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerTests.build/output-file-map.json",
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerTests.build/GameEngineTests.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/Modules/ADHDKillerTests.swiftmodule"
+        }
+      ],
+      "prepareForIndexing" : false,
+      "sources" : [
+        "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/Tests/ADHDKillerTests/GameEngineTests.swift"
+      ],
+      "tempsPath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerTests.build",
+      "wholeModuleOptimization" : false
+    }
+  },
+  "swiftFrontendCommands" : {
+
+  },
+  "swiftTargetScanArgs" : {
+    "ADHDKiller" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "ADHDKiller",
+      "-package-name",
+      "adhd_killer",
+      "-c",
+      "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/Sources/ADHDKiller/ADHDKillerApp.swift",
+      "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.build/DerivedSources/resource_bundle_accessor.swift",
+      "-I",
+      "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_AVAILABLE",
+      "-module-cache-path",
+      "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-Xfrontend",
+      "-entry-point-function-name",
+      "-Xfrontend",
+      "ADHDKiller_main",
+      "-swift-version",
+      "5",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "adhd_killer",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "ADHDKillerPackageTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "ADHDKillerPackageTests",
+      "-package-name",
+      "adhd_killer",
+      "-c",
+      "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.derived/runner.swift",
+      "-I",
+      "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-emit-objc-header",
+      "-emit-objc-header-path",
+      "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.build/include/ADHDKillerPackageTests-Swift.h",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "adhd_killer",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ],
+    "ADHDKillerTests" : [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-module-name",
+      "ADHDKillerTests",
+      "-package-name",
+      "adhd_killer",
+      "-c",
+      "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/Tests/ADHDKillerTests/GameEngineTests.swift",
+      "-I",
+      "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/Modules",
+      "-target",
+      "arm64-apple-macosx14.0",
+      "-incremental",
+      "-enable-batch-mode",
+      "-serialize-diagnostics",
+      "-index-store-path",
+      "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/index/store",
+      "-Onone",
+      "-enable-testing",
+      "-Xfrontend",
+      "-enable-cross-import-overlays",
+      "-j8",
+      "-DSWIFT_PACKAGE",
+      "-DDEBUG",
+      "-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE",
+      "-module-cache-path",
+      "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ModuleCache",
+      "-parseable-output",
+      "-parse-as-library",
+      "-swift-version",
+      "5",
+      "-plugin-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-F",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-L",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib",
+      "-g",
+      "-Xcc",
+      "-isysroot",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.4.sdk",
+      "-Xcc",
+      "-F",
+      "-Xcc",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks",
+      "-Xcc",
+      "-fPIC",
+      "-Xcc",
+      "-g",
+      "-package-name",
+      "adhd_killer",
+      "-driver-use-frontend-path",
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+    ]
+  },
+  "targetDependencyMap" : {
+    "ADHDKiller" : [
+
+    ],
+    "ADHDKillerPackageTests" : [
+      "ADHDKillerTests",
+      "ADHDKiller"
+    ],
+    "ADHDKillerTests" : [
+      "ADHDKiller"
+    ]
+  },
+  "testDiscoveryCommands" : {
+
+  },
+  "testEntryPointCommands" : {
+    "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.derived/runner.swift" : {
+      "inputs" : [
+
+      ],
+      "outputs" : [
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.derived/runner.swift"
+        }
+      ]
+    }
+  },
+  "traitConfiguration" : {
+    "default" : {
+
+    }
+  },
+  "writeCommands" : {
+    "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller-entitlement.plist" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<entitlement-plist>"
+        },
+        {
+          "kind" : "virtual",
+          "name" : "<com.apple.security.get-task-allow>"
+        }
+      ],
+      "outputFilePath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller-entitlement.plist"
+    },
+    "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/Sources/ADHDKiller/ADHDKillerApp.swift"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.build/DerivedSources/resource_bundle_accessor.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.build/sources"
+    },
+    "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.build/ADHDKillerApp.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.build/resource_bundle_accessor.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.product/Objects.LinkFileList"
+    },
+    "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.derived/runner.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.build/sources"
+    },
+    "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.product/Objects.LinkFileList" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<link-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.build/ADHDKillerApp.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKiller.build/resource_bundle_accessor.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.build/runner.swift.o"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerTests.build/GameEngineTests.swift.o"
+        }
+      ],
+      "outputFilePath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerPackageTests.product/Objects.LinkFileList"
+    },
+    "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerTests.build/sources" : {
+      "alwaysOutOfDate" : false,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<sources-file-list>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/Tests/ADHDKillerTests/GameEngineTests.swift"
+        }
+      ],
+      "outputFilePath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerTests.build/sources"
+    },
+    "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt" : {
+      "alwaysOutOfDate" : true,
+      "inputs" : [
+        {
+          "kind" : "virtual",
+          "name" : "<swift-get-version>"
+        },
+        {
+          "kind" : "file",
+          "name" : "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"
+        }
+      ],
+      "outputFilePath" : "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+    }
+  }
+}

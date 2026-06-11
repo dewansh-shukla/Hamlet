@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerTests.build/primary.swiftdeps"
+  },
+  "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/Tests/ADHDKillerTests/GameEngineTests.swift": {
+    "dependencies": "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerTests.build/GameEngineTests.d",
+    "object": "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerTests.build/GameEngineTests.swift.o",
+    "swiftmodule": "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerTests.build/GameEngineTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerTests.build/GameEngineTests.swiftdeps",
+    "diagnostics": "/Users/dewanshshukla/Desktop/Personal/experiments/adhd-killer/.build/arm64-apple-macosx/debug/ADHDKillerTests.build/GameEngineTests.dia"
+  }
+}
