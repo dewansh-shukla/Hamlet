@@ -90,11 +90,19 @@ enum GameEngine {
         events.append(.dayRolledOver)
     }
 
-    private static func gameDaysBetween(_ a: String, _ b: String, calendar: Calendar) -> Int {
+    private static let dayKeyFormatter: DateFormatter = {
         let f = DateFormatter()
         f.dateFormat = "yyyy-MM-dd"
-        f.timeZone = calendar.timeZone
-        guard let da = f.date(from: a), let db = f.date(from: b) else { return 1 }
+        f.locale = Locale(identifier: "en_US_POSIX")
+        return f
+    }()
+
+    private static func gameDaysBetween(_ a: String, _ b: String, calendar: Calendar) -> Int {
+        dayKeyFormatter.timeZone = calendar.timeZone
+        guard let da = dayKeyFormatter.date(from: a), let db = dayKeyFormatter.date(from: b) else {
+            assertionFailure("gameDaysBetween: unparseable day key \(a) or \(b)")
+            return 1
+        }
         return calendar.dateComponents([.day], from: da, to: db).day ?? 1
     }
 }
