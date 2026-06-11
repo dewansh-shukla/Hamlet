@@ -11,7 +11,7 @@ struct UsageLog: Codable, Equatable {
     func seconds(on dayKey: String) -> [(bundleID: String, seconds: Double)] {
         (daily[dayKey] ?? [:])
             .map { (bundleID: $0.key, seconds: $0.value) }
-            .sorted { $0.seconds > $1.seconds }
+            .sorted { $0.seconds != $1.seconds ? $0.seconds > $1.seconds : $0.bundleID < $1.bundleID }
     }
 
     func dayTotals(on dayKey: String, classifier: Classifier)
