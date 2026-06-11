@@ -7,6 +7,8 @@ struct Tick {
     let date: Date
     let category: AppCategory
     let secondsSinceInput: TimeInterval
+    var bundleID: String? = nil
+    var appName: String? = nil
 }
 
 enum GameEvent: Equatable {
@@ -18,6 +20,7 @@ enum GameEvent: Equatable {
 
 enum GameEngine {
     static let tickSeconds: Double = 5
+    static let usageRetentionDays = 90
     static let inputRecencyWindow: TimeInterval = 180   // 3 min
     static let halfRateFactor = 0.5
     static let streakMinimumMinutes = 60
@@ -53,6 +56,14 @@ enum GameEngine {
             s.distractingSecondsToday += tickSeconds
         case .neutral:
             break
+        }
+
+        if let id = tick.bundleID {
+            s.usage.daily[s.currentDayKey, default: [:]][id, default: 0] += tickSeconds
+            s.usage.lifetime[id, default: 0] += tickSeconds
+            if let name = tick.appName, !name.isEmpty {
+                s.usage.appNames[id] = name
+            }
         }
 
         let after = s.unlockedBuildings
@@ -92,6 +103,9 @@ enum GameEngine {
         s.earnedSecondsToday = 0
         s.distractingSecondsToday = 0
         s.currentDayKey = newKey
+        s.usage.daily = s.usage.daily.filter {
+            gameDaysBetween($0.key, newKey, calendar: calendar) <= usageRetentionDays
+        }
         events.append(.dayRolledOver)
     }
 
