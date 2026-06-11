@@ -30,6 +30,7 @@ struct PopoverView: View {
                 if let building = controller.celebration {
                     CelebrationOverlay(building: building)
                         .transition(.scale.combined(with: .opacity))
+                        .onAppear { controller.dismissCelebration() }
                 }
             }
             .animation(.spring(response: 0.4, dampingFraction: 0.7), value: controller.celebration)

@@ -53,10 +53,6 @@ final class AppController {
         for event in events {
             if case .buildingUnlocked(let b) = event {
                 celebration = b
-                Task { @MainActor [weak self] in
-                    try? await Task.sleep(for: .seconds(4))
-                    if self?.celebration == b { self?.celebration = nil }
-                }
             }
         }
 
@@ -76,6 +72,14 @@ final class AppController {
     func setVillageName(_ name: String) {
         state.villageName = name
         save()
+    }
+
+    func dismissCelebration(after seconds: Double = 4) {
+        let current = celebration
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(seconds))
+            if self?.celebration == current { self?.celebration = nil }
+        }
     }
 
     func save() {

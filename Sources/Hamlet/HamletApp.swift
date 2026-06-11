@@ -17,9 +17,14 @@ struct HamletApp: App {
             PopoverView(controller: controller)
         } label: {
             // Icon reflects village health: wilted variant during decay (spec §5)
-            Text(controller.state.decayStage >= 2
-                 ? "🥀\(controller.state.unlockedBuildings.count)"
-                 : "🌲\(controller.state.unlockedBuildings.count)")
+            // Shows new building briefly when a celebration is active
+            if let b = controller.celebration {
+                Text("\(b.emoji)\(controller.state.unlockedBuildings.count)")
+            } else {
+                Text(controller.state.decayStage >= 2
+                     ? "🥀\(controller.state.unlockedBuildings.count)"
+                     : "🌲\(controller.state.unlockedBuildings.count)")
+            }
         }
         .menuBarExtraStyle(.window)
     }
