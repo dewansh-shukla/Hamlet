@@ -61,8 +61,40 @@ enum GameEngine {
     }
 
     private static func rollOverIfNeeded(_ s: inout GameState, tick: Tick, calendar: Calendar, events: inout [GameEvent]) {
-        // implemented in Task 4
-        _ = (tick, calendar)
-        _ = events
+        let newKey = dayKey(for: tick.date, calendar: calendar)
+        guard newKey != s.currentDayKey else { return }
+
+        let yesterdayFocus = s.todayFocusMinutes
+        s.history.append(DayRecord(dayKey: s.currentDayKey, focusMinutes: yesterdayFocus))
+
+        let missedDays = max(0, gameDaysBetween(s.currentDayKey, newKey, calendar: calendar) - 1)
+
+        // Streak
+        let oldStreak = s.streak
+        s.streak = (yesterdayFocus >= streakMinimumMinutes && missedDays == 0) ? s.streak + 1 : 0
+        if s.streak != oldStreak { events.append(.streakChanged(s.streak)) }
+
+        // Decay
+        let oldDecay = s.decayStage
+        if yesterdayFocus >= restoreMinutes {
+            s.decayStage = 0
+        } else if yesterdayFocus < decayTriggerMinutes {
+            s.decayStage += 1
+        }
+        s.decayStage = min(maxDecayStage, s.decayStage + missedDays)
+        if s.decayStage != oldDecay { events.append(.decayChanged(s.decayStage)) }
+
+        s.earnedSecondsToday = 0
+        s.distractingSecondsToday = 0
+        s.currentDayKey = newKey
+        events.append(.dayRolledOver)
+    }
+
+    private static func gameDaysBetween(_ a: String, _ b: String, calendar: Calendar) -> Int {
+        let f = DateFormatter()
+        f.dateFormat = "yyyy-MM-dd"
+        f.timeZone = calendar.timeZone
+        guard let da = f.date(from: a), let db = f.date(from: b) else { return 1 }
+        return calendar.dateComponents([.day], from: da, to: db).day ?? 1
     }
 }

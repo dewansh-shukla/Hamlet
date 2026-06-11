@@ -77,4 +77,66 @@ final class GameEngineTests: XCTestCase {
         XCTAssertEqual(next.unlockedBuildings.count, 1)
         XCTAssertEqual(events, [.buildingUnlocked(Buildings.all[0])])
     }
+
+    // MARK: rollover / streak / decay
+
+    /// Build a state that "lived" yesterday with given focus minutes.
+    private func stateAfterDay(focusMinutes: Int, dayKey: String = "2026-06-12", streak: Int = 0, decay: Int = 0) -> GameState {
+        var s = GameState.initial(dayKey: dayKey)
+        s.earnedSecondsToday = Double(focusMinutes * 60)
+        s.totalEarnedSeconds = Double(focusMinutes * 60)
+        s.streak = streak
+        s.decayStage = decay
+        return s
+    }
+
+    func testDayKeyUses4AMBoundary() {
+        XCTAssertEqual(GameEngine.dayKey(for: date("2026-06-13 03:59:00")), "2026-06-12")
+        XCTAssertEqual(GameEngine.dayKey(for: date("2026-06-13 04:01:00")), "2026-06-13")
+    }
+
+    func testRolloverArchivesDayAndResets() {
+        let s = stateAfterDay(focusMinutes: 90)
+        let (next, events) = GameEngine.process(s, tick: Tick(date: date("2026-06-13 09:00:00"), category: .neutral, secondsSinceInput: 0))
+        XCTAssertEqual(next.currentDayKey, "2026-06-13")
+        XCTAssertEqual(next.history, [DayRecord(dayKey: "2026-06-12", focusMinutes: 90)])
+        XCTAssertEqual(next.earnedSecondsToday, 0)
+        XCTAssertTrue(events.contains(.dayRolledOver))
+    }
+
+    func testStreakIncrementsOnGoodDay() {
+        let s = stateAfterDay(focusMinutes: 60, streak: 5)
+        let (next, events) = GameEngine.process(s, tick: Tick(date: date("2026-06-13 09:00:00"), category: .neutral, secondsSinceInput: 0))
+        XCTAssertEqual(next.streak, 6)
+        XCTAssertTrue(events.contains(.streakChanged(6)))
+    }
+
+    func testStreakResetsOnBadDay() {
+        let s = stateAfterDay(focusMinutes: 20, streak: 5)
+        let (next, _) = GameEngine.process(s, tick: Tick(date: date("2026-06-13 09:00:00"), category: .neutral, secondsSinceInput: 0))
+        XCTAssertEqual(next.streak, 0)
+    }
+
+    func testDecayAdvancesOnIdleDayCappedAt3() {
+        let s = stateAfterDay(focusMinutes: 10, decay: 3)
+        let (next, _) = GameEngine.process(s, tick: Tick(date: date("2026-06-13 09:00:00"), category: .neutral, secondsSinceInput: 0))
+        XCTAssertEqual(next.decayStage, 3)
+    }
+
+    func testDecayRestoresAfterGoodDay() {
+        let s = stateAfterDay(focusMinutes: 120, decay: 2)
+        let (next, events) = GameEngine.process(s, tick: Tick(date: date("2026-06-13 09:00:00"), category: .neutral, secondsSinceInput: 0))
+        XCTAssertEqual(next.decayStage, 0)
+        XCTAssertTrue(events.contains(.decayChanged(0)))
+    }
+
+    func testMultiDayGapAddsDecayAndKillsStreak() {
+        let s = stateAfterDay(focusMinutes: 120, streak: 9)
+        // 4 days later: yesterday was good, but 3 missed days = idle
+        let (next, _) = GameEngine.process(s, tick: Tick(date: date("2026-06-16 09:00:00"), category: .neutral, secondsSinceInput: 0))
+        XCTAssertEqual(next.streak, 0)
+        XCTAssertEqual(next.decayStage, 3)  // 3 idle days, capped
+        XCTAssertEqual(next.currentDayKey, "2026-06-16")
+        XCTAssertEqual(next.history.count, 1) // only lived days archived
+    }
 }
