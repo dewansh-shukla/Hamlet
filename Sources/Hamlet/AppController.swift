@@ -44,7 +44,9 @@ final class AppController {
         currentBundleID = snap.bundleID
         currentCategory = snap.bundleID.map { classifier.category(for: $0) } ?? .neutral
 
-        let tick = Tick(date: now, category: currentCategory, secondsSinceInput: snap.secondsSinceInput)
+        let tick = Tick(date: now, category: currentCategory,
+                        secondsSinceInput: snap.secondsSinceInput,
+                        bundleID: snap.bundleID, appName: snap.appName)
         let (next, events) = GameEngine.process(state, tick: tick)
         state = next
         isEarning = currentCategory == .productive
@@ -62,10 +64,30 @@ final class AppController {
         }
     }
 
+    func setOverride(_ bundleID: String, category: AppCategory) {
+        classifier.setOverride(bundleID, category: category)
+        save()
+    }
+
     func classifyCurrentApp(as category: AppCategory) {
         guard let id = currentBundleID else { return }
-        classifier.setOverride(id, category: category)
+        setOverride(id, category: category)
+    }
+
+    /// Full fresh start: deletes persisted state (incl. backup) and reinitializes.
+    func resetVillage() {
+        try? store.delete()
+        state = .initial(dayKey: GameEngine.dayKey(for: Date()))
+        classifier = (try? Classifier.withBundledDefaults()) ?? Classifier(defaults: [:])
+        celebration = nil
         save()
+    }
+
+    /// Day keys that have usage data, newest first (today injected if absent).
+    var usageDays: [String] {
+        var keys = Set(state.usage.daily.keys)
+        keys.insert(state.currentDayKey)
+        return keys.sorted(by: >)
     }
 
     func setVillageName(_ name: String) {
