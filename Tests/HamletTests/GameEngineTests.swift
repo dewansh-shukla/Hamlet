@@ -152,4 +152,46 @@ final class GameEngineTests: XCTestCase {
         XCTAssertEqual(next.currentDayKey, "2026-06-16")
         XCTAssertEqual(next.history.count, 1) // only lived days archived
     }
+
+    // MARK: usage tracking
+
+    func testTickRecordsUsageForAllCategories() {
+        let s = GameState.initial(dayKey: "2026-06-12")
+        let t = Tick(date: date("2026-06-12 10:00:00"), category: .neutral,
+                     secondsSinceInput: 0, bundleID: "com.some.app", appName: "SomeApp")
+        let (next, _) = GameEngine.process(s, tick: t)
+        XCTAssertEqual(next.usage.daily["2026-06-12"]?["com.some.app"], 5)
+        XCTAssertEqual(next.usage.lifetime["com.some.app"], 5)
+        XCTAssertEqual(next.usage.appNames["com.some.app"], "SomeApp")
+    }
+
+    func testTickWithoutBundleIDRecordsNothing() {
+        let s = GameState.initial(dayKey: "2026-06-12")
+        let t = Tick(date: date("2026-06-12 10:00:00"), category: .productive, secondsSinceInput: 0)
+        let (next, _) = GameEngine.process(s, tick: t)
+        XCTAssertTrue(next.usage.daily.isEmpty)
+        XCTAssertTrue(next.usage.lifetime.isEmpty)
+    }
+
+    func testUsageAccumulatesAcrossTicks() {
+        var s = GameState.initial(dayKey: "2026-06-12")
+        let t = Tick(date: date("2026-06-12 10:00:00"), category: .productive,
+                     secondsSinceInput: 0, bundleID: "a.b", appName: "AB")
+        (s, _) = GameEngine.process(s, tick: t)
+        (s, _) = GameEngine.process(s, tick: t)
+        XCTAssertEqual(s.usage.daily["2026-06-12"]?["a.b"], 10)
+        XCTAssertEqual(s.usage.lifetime["a.b"], 10)
+    }
+
+    func testRolloverPrunesDailyUsageBeyondRetention() {
+        var s = GameState.initial(dayKey: "2026-06-12")
+        s.usage.daily["2026-01-01"] = ["old.app": 100]   // 163 game-days before 2026-06-13
+        s.usage.daily["2026-06-12"] = ["new.app": 100]
+        s.usage.lifetime = ["old.app": 100, "new.app": 100]
+        let (next, _) = GameEngine.process(
+            s, tick: Tick(date: date("2026-06-13 09:00:00"), category: .neutral, secondsSinceInput: 0))
+        XCTAssertNil(next.usage.daily["2026-01-01"])          // pruned
+        XCTAssertNotNil(next.usage.daily["2026-06-12"])       // kept
+        XCTAssertEqual(next.usage.lifetime["old.app"], 100)   // lifetime never pruned
+    }
 }
