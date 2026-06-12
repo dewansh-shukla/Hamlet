@@ -1,11 +1,20 @@
 // Sources/Hamlet/Game/VillageScene.swift
 import SpriteKit
 
-/// Renders a ScenePlan. All game-state logic lives in ScenePlan/GameEngine;
-/// this class only manages nodes, actions, particles, and the camera.
+/// Renders a ScenePlan in procedural 16-bit pixel art (see PixelArt.swift).
+/// All game-state logic lives in ScenePlan/GameEngine; this class only
+/// manages nodes, actions, particles, and the camera.
 final class VillageScene: SKScene {
     private let world = SKEffectNode()              // desaturation host
-    private let overlay = SKSpriteNode()            // day/night tint
+    private let overlay = SKSpriteNode()            // subtle day/night tint
+    private let skyNode = SKSpriteNode()            // banded gradient per phase
+    private let mountainsNode = SKSpriteNode()
+    private let grassNode = SKSpriteNode()          // noise + baked dirt path
+    private let waterNode = SKSpriteNode()          // banded river + shore
+    private var celestial: SKSpriteNode?            // pixel sun / moon
+    private var cloudNodes: [SKSpriteNode] = []
+    private var starNodes: [SKShapeNode] = []
+    private var fireflyNodes: [SKShapeNode] = []
     private var buildingNodes: [String: SKNode] = [:]      // building name → node
     private var smokeEmitters: [String: SKEmitterNode] = [:]
     private var glowNodes: [String: SKShapeNode] = [:]
@@ -14,6 +23,12 @@ final class VillageScene: SKScene {
     private var displayedPlan: ScenePlan?
     private let cam = SKCameraNode()
     private var lastDragPoint: CGPoint?
+    private var isNight = false
+
+    /// Sprites that take the per-phase tint via colorBlendFactor.
+    private var tintableNodes: [SKSpriteNode] {
+        [mountainsNode, grassNode, waterNode] + cloudNodes
+    }
 
     // MARK: setup
 
@@ -43,42 +58,171 @@ final class VillageScene: SKScene {
     }
 
     private func paintBackground() {
-        let sky = SKSpriteNode(color: NSColor(calibratedRed: 0.45, green: 0.71, blue: 0.91, alpha: 1),
-                               size: CGSize(width: size.width, height: 220))
-        sky.position = CGPoint(x: size.width / 2, y: size.height - 110)
-        sky.zPosition = -30
-        world.addChild(sky)
+        // ----- sky: 8 dithered horizontal bands, retextured per phase -----
+        skyNode.size = CGSize(width: size.width, height: 320)
+        skyNode.position = CGPoint(x: size.width / 2, y: size.height - 160)
+        skyNode.zPosition = -40
+        world.addChild(skyNode)
 
-        let grass = SKSpriteNode(color: NSColor(calibratedRed: 0.42, green: 0.66, blue: 0.36, alpha: 1),
-                                 size: CGSize(width: size.width, height: size.height - 300))
-        grass.position = CGPoint(x: size.width / 2, y: (size.height - 300) / 2 + 80)
-        grass.zPosition = -20
-        world.addChild(grass)
-
-        let water = SKSpriteNode(color: NSColor(calibratedRed: 0.22, green: 0.46, blue: 0.74, alpha: 1),
-                                 size: CGSize(width: size.width, height: 80))
-        water.position = CGPoint(x: size.width / 2, y: 40)
-        water.zPosition = -20
-        world.addChild(water)
-
-        // Fixed tree line + scattered flora (deterministic positions).
-        let treeline: [(String, CGFloat, CGFloat, CGFloat)] = [
-            ("🏔️", 120, 560, 56), ("🏔️", 320, 575, 64), ("🏔️", 560, 565, 58),
-            ("🏔️", 800, 572, 62), ("🌲", 80, 500, 40), ("🌲", 220, 490, 34),
-            ("🌳", 420, 495, 38), ("🌲", 600, 488, 36), ("🌳", 760, 498, 40),
-            ("🌲", 920, 492, 34), ("🌳", 60, 200, 30), ("🌲", 940, 210, 32),
-            ("🌷", 150, 180, 18), ("🌷", 860, 190, 18),
+        // ----- stars (night only) -----
+        let starSpots: [(CGFloat, CGFloat)] = [
+            (180, 660), (260, 615), (420, 655), (520, 600), (640, 665),
+            (720, 620), (840, 650), (930, 605), (370, 590), (580, 640),
         ]
-        for (emoji, x, y, sz) in treeline {
-            let n = SKLabelNode(text: emoji)
-            n.fontSize = sz
-            n.position = CGPoint(x: x, y: y)
-            n.zPosition = 600 - y / 10   // lower on screen renders in front
-            world.addChild(n)
+        for (x, y) in starSpots {
+            let star = SKShapeNode(rectOf: CGSize(width: 3, height: 3))
+            star.fillColor = NSColor(calibratedWhite: 1, alpha: 0.9)
+            star.strokeColor = .clear
+            star.position = CGPoint(x: x, y: y)
+            star.zPosition = -39
+            star.isHidden = true
+            star.run(.repeatForever(.sequence([
+                .fadeAlpha(to: 0.4, duration: .random(in: 0.8...1.6)),
+                .fadeAlpha(to: 1.0, duration: .random(in: 0.8...1.6)),
+            ])), withKey: "twinkle")
+            world.addChild(star)
+            starNodes.append(star)
         }
-        let boat = SKLabelNode(text: "⛵")
-        boat.fontSize = 30
-        boat.position = CGPoint(x: 200, y: 45)
+
+        // ----- blocky clouds -----
+        for (i, spot) in [(200, 645), (560, 605), (820, 660)].enumerated() {
+            let cloud = PixelArt.cloud()
+            cloud.position = CGPoint(x: CGFloat(spot.0), y: CGFloat(spot.1))
+            cloud.zPosition = -36
+            cloud.setScale(i == 1 ? 0.7 : 1.0)
+            let speed: TimeInterval = 100 + Double(i) * 30
+            cloud.run(.repeatForever(.sequence([
+                .moveTo(x: size.width + 120, duration: speed * 0.6),
+                .run { cloud.position.x = -120 },
+                .moveTo(x: CGFloat(spot.0), duration: speed * 0.4),
+            ])))
+            world.addChild(cloud)
+            cloudNodes.append(cloud)
+        }
+
+        // ----- stepped pixel mountains -----
+        let mw = 250, mh = 50   // logical pixels, ×4 on screen
+        mountainsNode.texture = PixelArt.texture(w: mw, h: mh) { g in
+            // (centerX, peakHeight, body, shade)
+            let peaks: [(Int, Int, NSColor, NSColor)] = [
+                (35, 38, PixelArt.stoneDark, PixelArt.stone),
+                (95, 48, PixelArt.stone, PixelArt.stoneDark),
+                (160, 40, PixelArt.stoneDark, PixelArt.stone),
+                (218, 46, PixelArt.stone, PixelArt.stoneDark),
+            ]
+            for (cx, h, body, shade) in peaks {
+                for y in 0..<h {
+                    let halfWidth = (h - y) * 38 / h / 2 + 2
+                    g.row(cx - halfWidth, y, halfWidth * 2, y > h - 10 ? .white : body)
+                    g.row(cx, y, halfWidth, y > h - 10 ? NSColor(calibratedWhite: 0.88, alpha: 1) : shade)
+                }
+            }
+        }
+        mountainsNode.size = CGSize(width: CGFloat(mw) * 4, height: CGFloat(mh) * 4)
+        mountainsNode.position = CGPoint(x: size.width / 2, y: 470 + CGFloat(mh) * 2)
+        mountainsNode.zPosition = -35
+        world.addChild(mountainsNode)
+
+        // ----- grass: two-tone noise + horizon strip + baked path -----
+        let gw = 250, gh = 105   // ×4 → 1000×420, covers y 60–480
+        grassNode.texture = PixelArt.texture(w: gw, h: gh) { g in
+            g.p(0, 0, gw, gh, NSColor(calibratedRed: 0.33, green: 0.55, blue: 0.30, alpha: 1))
+            // deterministic two-tone noise
+            for i in 0..<900 {
+                let x = (i * 37 + 11) % gw
+                let y = (i * 53 + 7) % gh
+                let light = (i * 7) % 5 < 2
+                g.p(x, y, 1, 1, light
+                    ? NSColor(calibratedRed: 0.40, green: 0.63, blue: 0.34, alpha: 1)
+                    : NSColor(calibratedRed: 0.28, green: 0.49, blue: 0.26, alpha: 1))
+            }
+            // grass tufts
+            for i in 0..<70 {
+                let x = (i * 89 + 23) % (gw - 2)
+                let y = (i * 41 + 13) % (gh - 8) + 4
+                g.p(x, y, 1, 2, PixelArt.leafLight); g.p(x + 1, y, 1, 1, PixelArt.leafLight)
+            }
+            // lighter horizon strip
+            g.p(0, gh - 4, gw, 4, NSColor(calibratedRed: 0.43, green: 0.66, blue: 0.37, alpha: 1))
+            // dirt path: chunky vertical wander, village green → river dock
+            var px = 122
+            var y = gh - 1
+            var i = 0
+            while y >= 0 {
+                let width = 9
+                g.p(px - 1, y, width + 2, 1, NSColor(calibratedRed: 0.52, green: 0.42, blue: 0.30, alpha: 1))
+                g.p(px, y, width, 1, NSColor(calibratedRed: 0.72, green: 0.61, blue: 0.44, alpha: 1))
+                // deterministic gentle wander
+                if i % 7 == 3 { px += [1, -1, 1, 0, -1][i % 5] * 2 }
+                px = max(105, min(140, px))
+                y -= 1; i += 1
+            }
+        }
+        grassNode.size = CGSize(width: CGFloat(gw) * 4, height: CGFloat(gh) * 4)
+        grassNode.position = CGPoint(x: size.width / 2, y: 60 + CGFloat(gh) * 2)
+        grassNode.zPosition = -30
+        world.addChild(grassNode)
+
+        // ----- banded river with pixel shore -----
+        let ww = 250, wh = 18    // ×4 → 1000×72, covers y 0–72
+        waterNode.texture = PixelArt.texture(w: ww, h: wh) { g in
+            g.p(0, 0, ww, wh, NSColor(calibratedRed: 0.20, green: 0.40, blue: 0.68, alpha: 1))
+            g.p(0, wh - 6, ww, 3, NSColor(calibratedRed: 0.28, green: 0.50, blue: 0.78, alpha: 1))
+            g.p(0, wh - 3, ww, 1, NSColor(calibratedRed: 0.84, green: 0.77, blue: 0.58, alpha: 1)) // sand
+            g.p(0, wh - 2, ww, 2, NSColor(calibratedRed: 0.43, green: 0.66, blue: 0.37, alpha: 1)) // grass lip
+            // wave dashes
+            for i in 0..<26 {
+                let x = (i * 67 + 19) % (ww - 6)
+                let y = (i * 31 + 5) % (wh - 8) + 2
+                g.p(x, y, 4, 1, NSColor(calibratedRed: 0.45, green: 0.66, blue: 0.90, alpha: 1))
+            }
+        }
+        waterNode.size = CGSize(width: CGFloat(ww) * 4, height: CGFloat(wh) * 4)
+        waterNode.position = CGPoint(x: size.width / 2, y: CGFloat(wh) * 2)
+        waterNode.zPosition = -28
+        world.addChild(waterNode)
+
+        // ----- fireflies (night only) -----
+        for i in 0..<6 {
+            let fly = SKShapeNode(rectOf: CGSize(width: 3, height: 3))
+            fly.fillColor = NSColor(calibratedRed: 1, green: 0.95, blue: 0.55, alpha: 0.9)
+            fly.strokeColor = .clear
+            fly.glowWidth = 4
+            fly.position = CGPoint(x: CGFloat(150 + i * 140), y: CGFloat(160 + (i % 3) * 90))
+            fly.zPosition = 640
+            fly.isHidden = true
+            fly.run(.repeatForever(.sequence([
+                .group([.moveBy(x: .random(in: -30...30), y: .random(in: -16...16), duration: 2.2),
+                        .fadeAlpha(to: 0.3, duration: 2.2)]),
+                .group([.moveBy(x: .random(in: -30...30), y: .random(in: -16...16), duration: 2.2),
+                        .fadeAlpha(to: 1.0, duration: 2.2)]),
+            ])))
+            world.addChild(fly)
+            fireflyNodes.append(fly)
+        }
+
+        // ----- trees and props (pixel sprites, deterministic spots) -----
+        let props: [(SKSpriteNode, CGFloat, CGFloat)] = [
+            (PixelArt.pineTree(), 80, 430), (PixelArt.pineTree(), 220, 415),
+            (PixelArt.roundTree(), 420, 425), (PixelArt.pineTree(), 600, 412),
+            (PixelArt.roundTree(), 760, 428), (PixelArt.pineTree(), 920, 418),
+            (PixelArt.roundTree(), 60, 195), (PixelArt.pineTree(), 940, 205),
+            (PixelArt.flower(PixelArt.roofRed), 150, 178), (PixelArt.flower(PixelArt.roofRed), 860, 188),
+            (PixelArt.flower(NSColor(calibratedRed: 0.95, green: 0.75, blue: 0.25, alpha: 1)), 350, 192),
+            (PixelArt.flower(NSColor(calibratedRed: 0.85, green: 0.55, blue: 0.85, alpha: 1)), 480, 158),
+            (PixelArt.mushroom(), 550, 165), (PixelArt.rock(), 250, 148),
+            (PixelArt.rock(), 700, 182), (PixelArt.flower(PixelArt.roofRed), 120, 318),
+        ]
+        for (node, x, y) in props {
+            node.anchorPoint = CGPoint(x: 0.5, y: 0)
+            node.position = CGPoint(x: x, y: y)
+            node.zPosition = 600 - y / 10   // lower on screen renders in front
+            world.addChild(node)
+        }
+
+        let boat = PixelArt.boat()
+        boat.anchorPoint = CGPoint(x: 0.5, y: 0)
+        boat.position = CGPoint(x: 200, y: 22)
         boat.zPosition = 5
         boat.run(.repeatForever(.sequence([
             .moveTo(x: 820, duration: 40), .scaleX(to: -1, duration: 0.5),
@@ -123,17 +267,26 @@ final class VillageScene: SKScene {
     }
 
     private func addBuilding(_ placement: ScenePlan.Placement, celebrate: Bool) {
-        let node = SKLabelNode(text: placement.building.emoji)
-        node.fontSize = 64
-        node.verticalAlignmentMode = .bottom
+        let node = PixelArt.building(placement.building.name)
+        node.anchorPoint = CGPoint(x: 0.5, y: 0)
         node.position = placement.position
         node.zPosition = 600 - placement.position.y / 10
-        let shadow = SKShapeNode(ellipseOf: CGSize(width: 56, height: 14))
-        shadow.fillColor = NSColor.black.withAlphaComponent(0.25)
+
+        let shadow = SKShapeNode(ellipseOf: CGSize(width: node.size.width * 0.9, height: 12))
+        shadow.fillColor = NSColor.black.withAlphaComponent(0.22)
         shadow.strokeColor = .clear
         shadow.position = CGPoint(x: 0, y: 2)
         shadow.zPosition = -1
         node.addChild(shadow)
+
+        if placement.building.name == "Windmill" {
+            let blades = PixelArt.windmillBlades()
+            blades.position = CGPoint(x: 0, y: node.size.height - 6)
+            blades.zPosition = 1
+            blades.run(.repeatForever(.rotate(byAngle: -.pi * 2, duration: 9)))
+            node.addChild(blades)
+        }
+
         world.addChild(node)
         buildingNodes[placement.building.name] = node
 
@@ -144,14 +297,15 @@ final class VillageScene: SKScene {
                 .scale(to: 0.95, duration: 0.12),
                 .scale(to: 1.0, duration: 0.1),
             ]))
-            fireworks(at: CGPoint(x: placement.position.x, y: placement.position.y + 70))
+            fireworks(at: CGPoint(x: placement.position.x, y: placement.position.y + node.size.height + 20))
         }
     }
 
     private func syncSmoke(_ plan: ScenePlan) {
         if plan.showSmoke {
             for placement in plan.placements where smokeEmitters[placement.building.name] == nil {
-                guard let e = makeEmitter(symbol: "●", color: .lightGray, size: 9) else { continue }
+                guard let node = buildingNodes[placement.building.name],
+                      let e = squareEmitter(color: .lightGray, px: 3) else { continue }
                 e.particleBirthRate = 0.7
                 e.particleLifetime = 3.5
                 e.particleSpeed = 26
@@ -159,8 +313,9 @@ final class VillageScene: SKScene {
                 e.emissionAngleRange = .pi / 8
                 e.particleAlpha = 0.45
                 e.particleAlphaSpeed = -0.12
-                e.particleScaleSpeed = 0.08
-                e.position = CGPoint(x: placement.position.x + 14, y: placement.position.y + 58)
+                e.particleScaleSpeed = 0.25
+                e.position = CGPoint(x: placement.position.x + 10,
+                                     y: placement.position.y + node.frame.height - 4)
                 e.zPosition = 700
                 world.addChild(e)
                 smokeEmitters[placement.building.name] = e
@@ -173,8 +328,8 @@ final class VillageScene: SKScene {
 
     private func syncLeaves(_ plan: ScenePlan) {
         if plan.showLeaves, leavesEmitter == nil {
-            guard let e = makeEmitter(symbol: "🍂", color: .white, size: 14) else { return }
-            e.particleBirthRate = 1.5
+            guard let e = squareEmitter(color: NSColor(calibratedRed: 0.80, green: 0.48, blue: 0.20, alpha: 1), px: 4) else { return }
+            e.particleBirthRate = 1.8
             e.particleLifetime = 9
             e.particleSpeed = 35
             e.emissionAngle = -.pi / 2
@@ -192,11 +347,16 @@ final class VillageScene: SKScene {
     }
 
     private func syncVillagers(_ plan: ScenePlan) {
-        let faces = ["🧑‍🌾", "👩‍🌾", "👨‍🌾", "🧒", "👵"]
+        let shirts: [NSColor] = [
+            NSColor(calibratedRed: 0.30, green: 0.50, blue: 0.75, alpha: 1),
+            NSColor(calibratedRed: 0.75, green: 0.35, blue: 0.30, alpha: 1),
+            NSColor(calibratedRed: 0.40, green: 0.62, blue: 0.35, alpha: 1),
+            NSColor(calibratedRed: 0.70, green: 0.55, blue: 0.25, alpha: 1),
+            NSColor(calibratedRed: 0.55, green: 0.40, blue: 0.65, alpha: 1),
+        ]
         while villagerNodes.count < plan.villagerCount {
-            let v = SKLabelNode(text: faces[villagerNodes.count % faces.count])
-            v.fontSize = 26
-            v.verticalAlignmentMode = .bottom
+            let v = PixelArt.villager(shirt: shirts[villagerNodes.count % shirts.count])
+            v.anchorPoint = CGPoint(x: 0.5, y: 0)
             v.position = CGPoint(x: CGFloat.random(in: 200...800), y: CGFloat.random(in: 180...400))
             v.zPosition = 650
             world.addChild(v)
@@ -209,8 +369,7 @@ final class VillageScene: SKScene {
     }
 
     private func wander(_ node: SKNode) {
-        // Villagers head toward a random building (spec §3); fall back to the
-        // open land band when the village is empty.
+        // Villagers head toward a random building; fall back to open land.
         let target: CGPoint
         if let home = displayedPlan?.placements.randomElement()?.position {
             target = CGPoint(x: (home.x + CGFloat.random(in: -70...70)).clamped(to: 140...860),
@@ -219,7 +378,7 @@ final class VillageScene: SKScene {
             target = CGPoint(x: CGFloat.random(in: 140...860), y: CGFloat.random(in: 170...420))
         }
         let distance = hypot(target.x - node.position.x, target.y - node.position.y)
-        node.xScale = target.x < node.position.x ? -1 : 1
+        node.xScale = target.x < node.position.x ? -abs(node.xScale) : abs(node.xScale)
         let walk = SKAction.move(to: target, duration: TimeInterval(distance / 35))
         walk.timingMode = .easeInEaseOut
         let bob = SKAction.sequence([.moveBy(x: 0, y: 4, duration: 0.4),
@@ -233,7 +392,7 @@ final class VillageScene: SKScene {
     }
 
     private func fireworks(at position: CGPoint) {
-        guard let e = makeEmitter(symbol: "✦", color: .systemYellow, size: 12) else { return }
+        guard let e = squareEmitter(color: .systemYellow, px: 3) else { return }
         e.particleBirthRate = 220
         e.numParticlesToEmit = 36
         e.particleLifetime = 1.1
@@ -249,13 +408,13 @@ final class VillageScene: SKScene {
         e.run(.sequence([.wait(forDuration: 2.5), .removeFromParent()]))
     }
 
-    private func makeEmitter(symbol: String, color: NSColor, size: CGFloat) -> SKEmitterNode? {
-        let label = SKLabelNode(text: symbol)
-        label.fontSize = size
-        label.fontColor = color
-        guard let texture = view?.texture(from: label) else { return nil }
+    /// Chunky square particle texture — pixel-art friendly.
+    private func squareEmitter(color: NSColor, px: Int) -> SKEmitterNode? {
         let e = SKEmitterNode()
-        e.particleTexture = texture
+        e.particleTexture = PixelArt.texture(w: px, h: px) { g in g.p(0, 0, px, px, .white) }
+        e.particleColor = color
+        e.particleColorBlendFactor = 1
+        e.particleScale = 3
         return e
     }
 
@@ -263,26 +422,82 @@ final class VillageScene: SKScene {
 
     private func refreshDayNight() {
         let hour = Calendar.current.component(.hour, from: Date())
-        let (color, alpha): (NSColor, CGFloat)
-        switch VillageRenderer.skyPhase(hour: hour) {
-        case .dawn:  (color, alpha) = (NSColor.orange, 0.15)
-        case .day:   (color, alpha) = (NSColor.clear, 0.0)
-        case .dusk:  (color, alpha) = (NSColor.purple, 0.20)
-        case .night: (color, alpha) = (NSColor(calibratedRed: 0.05, green: 0.08, blue: 0.3, alpha: 1), 0.35)
+        let phase = VillageRenderer.skyPhase(hour: hour)
+
+        struct Palette {
+            let skyTop: NSColor, skyBottom: NSColor
+            let terrainTint: NSColor, terrainBlend: CGFloat
+            let overlayTint: NSColor, overlayAlpha: CGFloat
+            let night: Bool
         }
-        overlay.colorBlendFactor = 1
-        overlay.run(.colorize(with: color.withAlphaComponent(alpha), colorBlendFactor: 1, duration: 1))
-        overlay.alpha = alpha == 0 ? 0 : 1
+        let p: Palette
+        switch phase {
+        case .day: p = Palette(
+            skyTop: NSColor(calibratedRed: 0.25, green: 0.50, blue: 0.85, alpha: 1),
+            skyBottom: NSColor(calibratedRed: 0.62, green: 0.82, blue: 0.95, alpha: 1),
+            terrainTint: .white, terrainBlend: 0,
+            overlayTint: .clear, overlayAlpha: 0, night: false)
+        case .dawn: p = Palette(
+            skyTop: NSColor(calibratedRed: 0.42, green: 0.32, blue: 0.55, alpha: 1),
+            skyBottom: NSColor(calibratedRed: 0.96, green: 0.66, blue: 0.42, alpha: 1),
+            terrainTint: NSColor(calibratedRed: 1.0, green: 0.72, blue: 0.45, alpha: 1), terrainBlend: 0.16,
+            overlayTint: .orange, overlayAlpha: 0.05, night: false)
+        case .dusk: p = Palette(
+            skyTop: NSColor(calibratedRed: 0.20, green: 0.14, blue: 0.38, alpha: 1),
+            skyBottom: NSColor(calibratedRed: 0.82, green: 0.42, blue: 0.34, alpha: 1),
+            terrainTint: NSColor(calibratedRed: 0.55, green: 0.38, blue: 0.60, alpha: 1), terrainBlend: 0.20,
+            overlayTint: .purple, overlayAlpha: 0.06, night: false)
+        case .night: p = Palette(
+            skyTop: NSColor(calibratedRed: 0.02, green: 0.04, blue: 0.12, alpha: 1),
+            skyBottom: NSColor(calibratedRed: 0.12, green: 0.18, blue: 0.35, alpha: 1),
+            terrainTint: NSColor(calibratedRed: 0.10, green: 0.14, blue: 0.30, alpha: 1), terrainBlend: 0.45,
+            overlayTint: NSColor(calibratedRed: 0.05, green: 0.08, blue: 0.30, alpha: 1), overlayAlpha: 0.06,
+            night: true)
+        }
+
+        // Banded sky: 8 hard steps between bottom and top color — retro dither.
+        skyNode.texture = PixelArt.texture(w: 4, h: 80) { g in
+            for band in 0..<8 {
+                let t = CGFloat(band) / 7
+                let c = NSColor(
+                    calibratedRed: p.skyBottom.redComponent + (p.skyTop.redComponent - p.skyBottom.redComponent) * t,
+                    green: p.skyBottom.greenComponent + (p.skyTop.greenComponent - p.skyBottom.greenComponent) * t,
+                    blue: p.skyBottom.blueComponent + (p.skyTop.blueComponent - p.skyBottom.blueComponent) * t,
+                    alpha: 1)
+                g.p(0, band * 10, 4, 10, c)
+            }
+        }
+
+        for sprite in tintableNodes {
+            sprite.color = p.terrainTint
+            sprite.colorBlendFactor = p.terrainBlend
+        }
+        overlay.color = p.overlayTint.withAlphaComponent(p.overlayAlpha)
+        overlay.alpha = p.overlayAlpha == 0 ? 0 : 1
+
+        if p.night != isNight || celestial == nil {
+            celestial?.removeFromParent()
+            let c = p.night ? PixelArt.moon() : PixelArt.sun()
+            c.position = CGPoint(x: 95, y: 610)
+            c.zPosition = -37
+            world.addChild(c)
+            celestial = c
+        }
+        isNight = p.night
+
+        // isHidden, not alpha — these nodes' actions permanently animate alpha.
+        for star in starNodes { star.isHidden = !p.night }
+        for fly in fireflyNodes { fly.isHidden = !p.night }
+        cloudNodes.forEach { $0.alpha = p.night ? 0.3 : 1.0 }
 
         // Warm window glows at night.
-        let night = VillageRenderer.skyPhase(hour: hour) == .night
-        if night {
+        if p.night {
             for (name, node) in buildingNodes where glowNodes[name] == nil {
-                let glow = SKShapeNode(circleOfRadius: 7)
-                glow.fillColor = NSColor.yellow.withAlphaComponent(0.55)
+                let glow = SKShapeNode(rectOf: CGSize(width: 10, height: 10))
+                glow.fillColor = NSColor.yellow.withAlphaComponent(0.5)
                 glow.strokeColor = .clear
                 glow.glowWidth = 6
-                glow.position = CGPoint(x: 10, y: 22)
+                glow.position = CGPoint(x: 6, y: 18)
                 glow.zPosition = 1
                 node.addChild(glow)
                 glowNodes[name] = glow
