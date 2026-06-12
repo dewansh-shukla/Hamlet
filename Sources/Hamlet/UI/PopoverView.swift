@@ -28,7 +28,6 @@ struct PopoverView: View {
                 if let building = controller.celebration {
                     CelebrationOverlay(building: building)
                         .transition(.scale.combined(with: .opacity))
-                        .onAppear { controller.dismissCelebration() }
                 }
             }
             .animation(.spring(response: 0.4, dampingFraction: 0.7), value: controller.celebration)
@@ -41,11 +40,16 @@ struct PopoverView: View {
                 .opacity(entered ? 1 : 0)
         }
         .onAppear {
-            entered = reduceMotion
-            guard !reduceMotion else { return }
+            entered = reduceMotion || Anim.disabled
+            guard !reduceMotion, !Anim.disabled else { return }
             withAnimation(.spring(response: 0.45, dampingFraction: 0.8)) { entered = true }
         }
-        .onDisappear { entered = reduceMotion }
+        .onDisappear {
+            entered = reduceMotion || Anim.disabled
+            // Celebration was seen; clearing now (popover closed) avoids a
+            // label rebuild dismissing an open popover.
+            controller.clearCelebration()
+        }
     }
 
     private var header: some View {
@@ -135,7 +139,7 @@ struct BreathingDot: View {
             .scaleEffect(pulse && earning ? 1.35 : 1.0)
             .opacity(pulse && earning ? 0.7 : 1.0)
             .onAppear {
-                guard !reduceMotion else { return }
+                guard !reduceMotion, !Anim.disabled else { return }
                 withAnimation(.easeInOut(duration: 1.1).repeatForever(autoreverses: true)) {
                     pulse = true
                 }
@@ -150,7 +154,7 @@ struct CelebrationOverlay: View {
 
     var body: some View {
         ZStack {
-            if !reduceMotion {
+            if !reduceMotion && !Anim.disabled {
                 ForEach(0..<12, id: \.self) { i in
                     ConfettiParticle(index: i, fired: appeared)
                 }
@@ -166,7 +170,7 @@ struct CelebrationOverlay: View {
             .opacity(appeared ? 1 : 0)
         }
         .onAppear {
-            withAnimation(reduceMotion ? .none : .spring(response: 0.45, dampingFraction: 0.55)) {
+            withAnimation((reduceMotion || Anim.disabled) ? .none : .spring(response: 0.45, dampingFraction: 0.55)) {
                 appeared = true
             }
         }
