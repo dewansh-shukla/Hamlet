@@ -19,7 +19,7 @@ struct VillageView: View {
 
     var body: some View {
         Group {
-            if reduceMotion {
+            if reduceMotion || Anim.disabled {
                 villageContent(time: 0, hour: hour)
             } else {
                 TimelineView(.animation(minimumInterval: 1.0 / 20)) { ctx in
@@ -29,7 +29,7 @@ struct VillageView: View {
             }
         }
         .saturation(state.decayStage >= 3 ? 0.4 : 1.0)
-        .animation(reduceMotion ? nil : .easeInOut(duration: 1.5), value: state.decayStage)
+        .animation((reduceMotion || Anim.disabled) ? nil : .easeInOut(duration: 1.5), value: state.decayStage)
     }
 
     private func villageContent(time: TimeInterval, hour: Int) -> some View {
